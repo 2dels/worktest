@@ -1,0 +1,1898 @@
+{
+  "last_node_id": 164,
+  "last_link_id": 403,
+  "nodes": [
+    {
+      "id": 148,
+      "type": "ImageColorMatch+",
+      "pos": {
+        "0": 2961.91455078125,
+        "1": 322.3908386230469
+      },
+      "size": {
+        "0": 315,
+        "1": 170
+      },
+      "flags": {},
+      "order": 32,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 376
+        },
+        {
+          "name": "reference",
+          "type": "IMAGE",
+          "link": 384
+        },
+        {
+          "name": "reference_mask",
+          "type": "MASK",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            380
+          ],
+          "slot_index": 0,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageColorMatch+"
+      },
+      "widgets_values": [
+        "LAB",
+        0.8,
+        "auto",
+        0
+      ]
+    },
+    {
+      "id": 84,
+      "type": "EmptyLatentImage",
+      "pos": {
+        "0": 1930,
+        "1": 260
+      },
+      "size": {
+        "0": 210,
+        "1": 78
+      },
+      "flags": {},
+      "order": 29,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "width",
+          "type": "INT",
+          "link": 271,
+          "widget": {
+            "name": "width"
+          }
+        },
+        {
+          "name": "height",
+          "type": "INT",
+          "link": 272,
+          "widget": {
+            "name": "height"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            237
+          ],
+          "slot_index": 0,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "widgets_values": [
+        832,
+        1216,
+        1
+      ]
+    },
+    {
+      "id": 51,
+      "type": "VAEDecodeTiled_TiledDiffusion",
+      "pos": {
+        "0": 2649,
+        "1": 529
+      },
+      "size": {
+        "0": 210,
+        "1": 104.0743637084961
+      },
+      "flags": {},
+      "order": 31,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 199,
+          "slot_index": 0
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 369,
+          "slot_index": 1
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            376
+          ],
+          "slot_index": 0,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecodeTiled_TiledDiffusion"
+      },
+      "widgets_values": [
+        1024,
+        false
+      ]
+    },
+    {
+      "id": 152,
+      "type": "Reroute",
+      "pos": {
+        "0": 2838,
+        "1": 188
+      },
+      "size": [
+        75,
+        26
+      ],
+      "flags": {},
+      "order": 28,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "",
+          "type": "*",
+          "link": 403
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "IMAGE",
+          "links": [
+            384,
+            387
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "showOutputText": false,
+        "horizontal": false
+      }
+    },
+    {
+      "id": 107,
+      "type": "SimpleMath+",
+      "pos": {
+        "0": 1620,
+        "1": 425
+      },
+      "size": {
+        "0": 210,
+        "1": 98
+      },
+      "flags": {},
+      "order": 26,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "a",
+          "type": "*",
+          "link": 270
+        },
+        {
+          "name": "b",
+          "type": "*",
+          "link": 392
+        },
+        {
+          "name": "c",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            272
+          ],
+          "slot_index": 0,
+          "shape": 3
+        },
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": null,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SimpleMath+"
+      },
+      "widgets_values": [
+        "a*b"
+      ]
+    },
+    {
+      "id": 106,
+      "type": "SimpleMath+",
+      "pos": {
+        "0": 1622,
+        "1": 260
+      },
+      "size": {
+        "0": 210,
+        "1": 98
+      },
+      "flags": {},
+      "order": 25,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "a",
+          "type": "*",
+          "link": 269
+        },
+        {
+          "name": "b",
+          "type": "*",
+          "link": 289
+        },
+        {
+          "name": "c",
+          "type": "*",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "INT",
+          "type": "INT",
+          "links": [
+            271
+          ],
+          "slot_index": 0,
+          "shape": 3
+        },
+        {
+          "name": "FLOAT",
+          "type": "FLOAT",
+          "links": null,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "SimpleMath+"
+      },
+      "widgets_values": [
+        "a*b"
+      ]
+    },
+    {
+      "id": 105,
+      "type": "GetImageSizeAndCount",
+      "pos": {
+        "0": 1308,
+        "1": 270
+      },
+      "size": {
+        "0": 210.7011260986328,
+        "1": 86
+      },
+      "flags": {},
+      "order": 23,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 332
+        }
+      ],
+      "outputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "links": null,
+          "shape": 3
+        },
+        {
+          "name": "1216 width",
+          "type": "INT",
+          "links": [
+            269
+          ],
+          "slot_index": 1,
+          "shape": 3
+        },
+        {
+          "name": "832 height",
+          "type": "INT",
+          "links": [
+            270
+          ],
+          "slot_index": 2,
+          "shape": 3
+        },
+        {
+          "name": "1 count",
+          "type": "INT",
+          "links": null,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "GetImageSizeAndCount"
+      }
+    },
+    {
+      "id": 117,
+      "type": "FloatConstant",
+      "pos": {
+        "0": 1307,
+        "1": 444
+      },
+      "size": {
+        "0": 212.0711212158203,
+        "1": 58
+      },
+      "flags": {},
+      "order": 0,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "value",
+          "type": "FLOAT",
+          "links": [
+            289,
+            392
+          ],
+          "slot_index": 0,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "FloatConstant"
+      },
+      "widgets_values": [
+        2
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 154,
+      "type": "SaveImage",
+      "pos": {
+        "0": 4385,
+        "1": 1565
+      },
+      "size": {
+        "0": 516.217041015625,
+        "1": 396.5854187011719
+      },
+      "flags": {},
+      "order": 35,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "images",
+          "type": "IMAGE",
+          "link": 388
+        }
+      ],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "Upscaled"
+      ]
+    },
+    {
+      "id": 141,
+      "type": "ACN_AdvancedControlNetApply",
+      "pos": {
+        "0": 1856,
+        "1": -109
+      },
+      "size": {
+        "0": 285.6000061035156,
+        "1": 286
+      },
+      "flags": {},
+      "order": 27,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 398
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 394
+        },
+        {
+          "name": "control_net",
+          "type": "CONTROL_NET",
+          "link": 363
+        },
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 402
+        },
+        {
+          "name": "mask_optional",
+          "type": "MASK",
+          "link": null
+        },
+        {
+          "name": "timestep_kf",
+          "type": "TIMESTEP_KEYFRAME",
+          "link": null
+        },
+        {
+          "name": "latent_kf_override",
+          "type": "LATENT_KEYFRAME",
+          "link": null
+        },
+        {
+          "name": "weights_override",
+          "type": "CONTROL_NET_WEIGHTS",
+          "link": null
+        },
+        {
+          "name": "model_optional",
+          "type": "MODEL",
+          "link": null
+        },
+        {
+          "name": "vae_optional",
+          "type": "VAE",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "links": [
+            361
+          ],
+          "slot_index": 0,
+          "shape": 3
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "links": [
+            362
+          ],
+          "slot_index": 1,
+          "shape": 3
+        },
+        {
+          "name": "model_opt",
+          "type": "MODEL",
+          "links": null,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ACN_AdvancedControlNetApply"
+      },
+      "widgets_values": [
+        0.65,
+        0,
+        0.9,
+        ""
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 36,
+      "type": "TiledDiffusion",
+      "pos": {
+        "0": 1850,
+        "1": -326
+      },
+      "size": {
+        "0": 289.84075927734375,
+        "1": 154
+      },
+      "flags": {},
+      "order": 16,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 277
+        }
+      ],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            202
+          ],
+          "slot_index": 0,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "TiledDiffusion"
+      },
+      "widgets_values": [
+        "Mixture of Diffusers",
+        1024,
+        1024,
+        32,
+        8
+      ]
+    },
+    {
+      "id": 133,
+      "type": "Image Comparer (rgthree)",
+      "pos": {
+        "0": 3692,
+        "1": 181
+      },
+      "size": {
+        "0": 1833.4769287109375,
+        "1": 1296.5146484375
+      },
+      "flags": {},
+      "order": 34,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image_a",
+          "type": "IMAGE",
+          "link": 387,
+          "dir": 3
+        },
+        {
+          "name": "image_b",
+          "type": "IMAGE",
+          "link": 381,
+          "dir": 3
+        }
+      ],
+      "outputs": [],
+      "properties": {
+        "comparer_mode": "Slide"
+      },
+      "widgets_values": [
+        [
+          {
+            "name": "A",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_azhgu_00099_.png&type=temp&subfolder=&rand=0.365692023543456"
+          },
+          {
+            "name": "B",
+            "selected": true,
+            "url": "/api/view?filename=rgthree.compare._temp_azhgu_00100_.png&type=temp&subfolder=&rand=0.9436574700032545"
+          }
+        ]
+      ]
+    },
+    {
+      "id": 149,
+      "type": "ImageSharpen",
+      "pos": {
+        "0": 3310.91455078125,
+        "1": 322.3908386230469
+      },
+      "size": {
+        "0": 315,
+        "1": 106
+      },
+      "flags": {},
+      "order": 33,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "image",
+          "type": "IMAGE",
+          "link": 380
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            381,
+            388
+          ],
+          "slot_index": 0,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ImageSharpen"
+      },
+      "widgets_values": [
+        1,
+        1,
+        0.05
+      ]
+    },
+    {
+      "id": 101,
+      "type": "Reroute",
+      "pos": {
+        "0": 675,
+        "1": 548
+      },
+      "size": [
+        75,
+        26
+      ],
+      "flags": {},
+      "order": 19,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "",
+          "type": "*",
+          "link": 382
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "VAE",
+          "links": [
+            262,
+            369
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "showOutputText": false,
+        "horizontal": false
+      }
+    },
+    {
+      "id": 156,
+      "type": "Reroute",
+      "pos": {
+        "0": 100,
+        "1": -70
+      },
+      "size": [
+        75,
+        26
+      ],
+      "flags": {},
+      "order": 18,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "",
+          "type": "*",
+          "link": 393
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "CONDITIONING",
+          "links": [
+            394
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "showOutputText": false,
+        "horizontal": false
+      }
+    },
+    {
+      "id": 4,
+      "type": "CheckpointLoaderSimple",
+      "pos": {
+        "0": -1050,
+        "1": -330
+      },
+      "size": {
+        "0": 423.7695617675781,
+        "1": 98
+      },
+      "flags": {},
+      "order": 1,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "MODEL",
+          "type": "MODEL",
+          "links": [
+            397
+          ],
+          "slot_index": 0
+        },
+        {
+          "name": "CLIP",
+          "type": "CLIP",
+          "links": [
+            204,
+            205
+          ],
+          "slot_index": 1
+        },
+        {
+          "name": "VAE",
+          "type": "VAE",
+          "links": [
+            187
+          ],
+          "slot_index": 2
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CheckpointLoaderSimple"
+      },
+      "widgets_values": [
+        "dreamshaperXL_v21TurboDPMSDE.safetensors"
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 145,
+      "type": "Fast Groups Bypasser (rgthree)",
+      "pos": {
+        "0": 562,
+        "1": 778
+      },
+      "size": {
+        "0": 302.0114440917969,
+        "1": 106
+      },
+      "flags": {},
+      "order": 2,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "OPT_CONNECTION",
+          "type": "*",
+          "links": null
+        }
+      ],
+      "properties": {
+        "matchColors": "",
+        "matchTitle": "",
+        "showNav": true,
+        "sort": "position",
+        "customSortAlphabet": "",
+        "toggleRestriction": "default"
+      },
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 111,
+      "type": "LoadImage",
+      "pos": {
+        "0": 562,
+        "1": 946
+      },
+      "size": {
+        "0": 300.3074645996094,
+        "1": 387.2431335449219
+      },
+      "flags": {},
+      "order": 3,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            327
+          ],
+          "slot_index": 0,
+          "shape": 3
+        },
+        {
+          "name": "MASK",
+          "type": "MASK",
+          "links": null,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "LoadImage"
+      },
+      "widgets_values": [
+        "original.png",
+        "image"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 16,
+      "type": "VAEDecode",
+      "pos": {
+        "0": 815.4200439453125,
+        "1": 187.2801971435547
+      },
+      "size": {
+        "0": 140,
+        "1": 50
+      },
+      "flags": {},
+      "order": 21,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "samples",
+          "type": "LATENT",
+          "link": 157
+        },
+        {
+          "name": "vae",
+          "type": "VAE",
+          "link": 262
+        }
+      ],
+      "outputs": [
+        {
+          "name": "IMAGE",
+          "type": "IMAGE",
+          "links": [
+            326
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "VAEDecode"
+      }
+    },
+    {
+      "id": 158,
+      "type": "Reroute",
+      "pos": {
+        "0": 80,
+        "1": 200
+      },
+      "size": [
+        75,
+        26
+      ],
+      "flags": {},
+      "order": 17,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "",
+          "type": "*",
+          "link": 399
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "CONDITIONING",
+          "links": [
+            400
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "showOutputText": false,
+        "horizontal": false
+      }
+    },
+    {
+      "id": 13,
+      "type": "EmptyLatentImage",
+      "pos": {
+        "0": 216,
+        "1": 293
+      },
+      "size": {
+        "0": 210,
+        "1": 106
+      },
+      "flags": {},
+      "order": 4,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            20
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "EmptyLatentImage"
+      },
+      "widgets_values": [
+        1216,
+        832,
+        1
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 65,
+      "type": "CLIPTextEncode",
+      "pos": {
+        "0": -400,
+        "1": -100
+      },
+      "size": {
+        "0": 400,
+        "1": 200
+      },
+      "flags": {},
+      "order": 13,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 204,
+          "slot_index": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            398,
+            399
+          ],
+          "slot_index": 0,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "photo of a high end sports car"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 18,
+      "type": "Reroute",
+      "pos": {
+        "0": -440,
+        "1": 550
+      },
+      "size": [
+        75,
+        26
+      ],
+      "flags": {},
+      "order": 15,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "",
+          "type": "*",
+          "link": 187
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "VAE",
+          "links": [
+            382
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "showOutputText": false,
+        "horizontal": false
+      }
+    },
+    {
+      "id": 28,
+      "type": "Reroute",
+      "pos": {
+        "0": 182,
+        "1": -325
+      },
+      "size": [
+        75,
+        26
+      ],
+      "flags": {},
+      "order": 12,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "",
+          "type": "*",
+          "link": 397
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "MODEL",
+          "links": [
+            164,
+            277
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "showOutputText": false,
+        "horizontal": false
+      }
+    },
+    {
+      "id": 115,
+      "type": "Any Switch (rgthree)",
+      "pos": {
+        "0": 1084,
+        "1": 183
+      },
+      "size": {
+        "0": 168,
+        "1": 106
+      },
+      "flags": {
+        "collapsed": false
+      },
+      "order": 22,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "any_01",
+          "type": "IMAGE",
+          "link": 326,
+          "dir": 3
+        },
+        {
+          "name": "any_02",
+          "type": "IMAGE",
+          "link": 327,
+          "dir": 3
+        },
+        {
+          "name": "any_03",
+          "type": "IMAGE",
+          "link": null,
+          "dir": 3
+        },
+        {
+          "name": "any_04",
+          "type": "IMAGE",
+          "link": null,
+          "dir": 3
+        },
+        {
+          "name": "any_05",
+          "type": "IMAGE",
+          "link": null,
+          "dir": 3
+        }
+      ],
+      "outputs": [
+        {
+          "name": "*",
+          "type": "IMAGE",
+          "links": [
+            332,
+            401
+          ],
+          "slot_index": 0,
+          "shape": 3,
+          "dir": 4,
+          "label": "IMAGE"
+        }
+      ],
+      "properties": {},
+      "widgets_values": []
+    },
+    {
+      "id": 161,
+      "type": "Reroute",
+      "pos": {
+        "0": 1744,
+        "1": 183
+      },
+      "size": [
+        75,
+        26
+      ],
+      "flags": {},
+      "order": 24,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "",
+          "type": "*",
+          "link": 401
+        }
+      ],
+      "outputs": [
+        {
+          "name": "",
+          "type": "IMAGE",
+          "links": [
+            402,
+            403
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "showOutputText": false,
+        "horizontal": false
+      }
+    },
+    {
+      "id": 69,
+      "type": "CLIPTextEncode",
+      "pos": {
+        "0": -410,
+        "1": 220
+      },
+      "size": {
+        "0": 400,
+        "1": 200
+      },
+      "flags": {},
+      "order": 14,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "clip",
+          "type": "CLIP",
+          "link": 205,
+          "slot_index": 0
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONDITIONING",
+          "type": "CONDITIONING",
+          "links": [
+            179,
+            393
+          ],
+          "slot_index": 0,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "CLIPTextEncode"
+      },
+      "widgets_values": [
+        "text, watermark, (film grain, noise:1.2)"
+      ],
+      "color": "#232",
+      "bgcolor": "#353"
+    },
+    {
+      "id": 151,
+      "type": "Note",
+      "pos": {
+        "0": -1035,
+        "1": -471
+      },
+      "size": {
+        "0": 401.93475341796875,
+        "1": 76.17615509033203
+      },
+      "flags": {},
+      "order": 5,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "The settings in the KSamplers are for Dreamshaper XL Turbo. If you use another checkpoint, please update the settings in the KSampler to suitable values for your checkpoint"
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 163,
+      "type": "Note",
+      "pos": {
+        "0": -407,
+        "1": -231
+      },
+      "size": [
+        401.93475341796875,
+        76.17615509033203
+      ],
+      "flags": {},
+      "order": 6,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "The upscale does introduce a considerable amount of nosie, hence negative prompts are introduced to control this."
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 142,
+      "type": "ControlNetLoaderAdvanced",
+      "pos": {
+        "0": 1466,
+        "1": -14
+      },
+      "size": {
+        "0": 327.6000061035156,
+        "1": 58
+      },
+      "flags": {},
+      "order": 7,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "tk_optional",
+          "type": "TIMESTEP_KEYFRAME",
+          "link": null
+        }
+      ],
+      "outputs": [
+        {
+          "name": "CONTROL_NET",
+          "type": "CONTROL_NET",
+          "links": [
+            363
+          ],
+          "slot_index": 0,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "ControlNetLoaderAdvanced"
+      },
+      "widgets_values": [
+        "SDXL\\controlnet-union-sdxl-1.0\\diffusion_pytorch_model_promax.safetensors"
+      ],
+      "color": "#322",
+      "bgcolor": "#533"
+    },
+    {
+      "id": 159,
+      "type": "Note",
+      "pos": {
+        "0": 1287,
+        "1": 618
+      },
+      "size": [
+        242.01448594700378,
+        126.28454500811199
+      ],
+      "flags": {},
+      "order": 8,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "Enter how many times you want to upscale the image by. The controlnet settings have been tuned for a 2x upscale. \n\nIt is suggested to run your image through another pass if you want to upscale further. "
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 80,
+      "type": "KSampler",
+      "pos": {
+        "0": 2212,
+        "1": -120
+      },
+      "size": {
+        "0": 276.40679931640625,
+        "1": 262
+      },
+      "flags": {},
+      "order": 30,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 202
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 361
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 362
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 237
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            199
+          ],
+          "slot_index": 0,
+          "shape": 3
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        200,
+        "randomize",
+        8,
+        2,
+        "dpmpp_sde",
+        "karras",
+        1
+      ]
+    },
+    {
+      "id": 12,
+      "type": "KSampler",
+      "pos": {
+        "0": 467.8564147949219,
+        "1": 184.7086944580078
+      },
+      "size": {
+        "0": 294.15069580078125,
+        "1": 262
+      },
+      "flags": {},
+      "order": 20,
+      "mode": 0,
+      "inputs": [
+        {
+          "name": "model",
+          "type": "MODEL",
+          "link": 164
+        },
+        {
+          "name": "positive",
+          "type": "CONDITIONING",
+          "link": 400
+        },
+        {
+          "name": "negative",
+          "type": "CONDITIONING",
+          "link": 179
+        },
+        {
+          "name": "latent_image",
+          "type": "LATENT",
+          "link": 20
+        }
+      ],
+      "outputs": [
+        {
+          "name": "LATENT",
+          "type": "LATENT",
+          "links": [
+            157
+          ],
+          "slot_index": 0
+        }
+      ],
+      "properties": {
+        "Node name for S&R": "KSampler"
+      },
+      "widgets_values": [
+        100,
+        "randomize",
+        8,
+        2,
+        "dpmpp_sde",
+        "karras",
+        1
+      ]
+    },
+    {
+      "id": 150,
+      "type": "Note",
+      "pos": {
+        "0": 556,
+        "1": 619
+      },
+      "size": [
+        301.686375225991,
+        100.0236825248819
+      ],
+      "flags": {},
+      "order": 9,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "Load your image to upscale here. and turn off the Generate Image group to use your provided image for upscaling.\n\nYou can also turn off the colour matching and sharpening post processing from here. "
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 164,
+      "type": "Note",
+      "pos": {
+        "0": 218,
+        "1": 444
+      },
+      "size": [
+        210,
+        100.57262371827596
+      ],
+      "flags": {},
+      "order": 10,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "Set the size of your original image, before the upscale here.  "
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    },
+    {
+      "id": 160,
+      "type": "Note",
+      "pos": {
+        "0": 1159,
+        "1": -17
+      },
+      "size": [
+        289.8546255611386,
+        83.74311549450482
+      ],
+      "flags": {},
+      "order": 11,
+      "mode": 0,
+      "inputs": [],
+      "outputs": [],
+      "properties": {},
+      "widgets_values": [
+        "Use either: \n1) Xinsir Controlnet Union for SDXL, Promax (higher detail)\n2) controlnet-tile-sdxl-1.0 (better colours) "
+      ],
+      "color": "#432",
+      "bgcolor": "#653"
+    }
+  ],
+  "links": [
+    [
+      20,
+      13,
+      0,
+      12,
+      3,
+      "LATENT"
+    ],
+    [
+      157,
+      12,
+      0,
+      16,
+      0,
+      "LATENT"
+    ],
+    [
+      164,
+      28,
+      0,
+      12,
+      0,
+      "MODEL"
+    ],
+    [
+      179,
+      69,
+      0,
+      12,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      187,
+      4,
+      2,
+      18,
+      0,
+      "*"
+    ],
+    [
+      199,
+      80,
+      0,
+      51,
+      0,
+      "LATENT"
+    ],
+    [
+      202,
+      36,
+      0,
+      80,
+      0,
+      "MODEL"
+    ],
+    [
+      204,
+      4,
+      1,
+      65,
+      0,
+      "CLIP"
+    ],
+    [
+      205,
+      4,
+      1,
+      69,
+      0,
+      "CLIP"
+    ],
+    [
+      237,
+      84,
+      0,
+      80,
+      3,
+      "LATENT"
+    ],
+    [
+      262,
+      101,
+      0,
+      16,
+      1,
+      "VAE"
+    ],
+    [
+      269,
+      105,
+      1,
+      106,
+      0,
+      "*"
+    ],
+    [
+      270,
+      105,
+      2,
+      107,
+      0,
+      "*"
+    ],
+    [
+      271,
+      106,
+      0,
+      84,
+      0,
+      "INT"
+    ],
+    [
+      272,
+      107,
+      0,
+      84,
+      1,
+      "INT"
+    ],
+    [
+      277,
+      28,
+      0,
+      36,
+      0,
+      "MODEL"
+    ],
+    [
+      289,
+      117,
+      0,
+      106,
+      1,
+      "*"
+    ],
+    [
+      326,
+      16,
+      0,
+      115,
+      0,
+      "*"
+    ],
+    [
+      327,
+      111,
+      0,
+      115,
+      1,
+      "IMAGE"
+    ],
+    [
+      332,
+      115,
+      0,
+      105,
+      0,
+      "IMAGE"
+    ],
+    [
+      361,
+      141,
+      0,
+      80,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      362,
+      141,
+      1,
+      80,
+      2,
+      "CONDITIONING"
+    ],
+    [
+      363,
+      142,
+      0,
+      141,
+      2,
+      "CONTROL_NET"
+    ],
+    [
+      369,
+      101,
+      0,
+      51,
+      1,
+      "VAE"
+    ],
+    [
+      376,
+      51,
+      0,
+      148,
+      0,
+      "IMAGE"
+    ],
+    [
+      380,
+      148,
+      0,
+      149,
+      0,
+      "IMAGE"
+    ],
+    [
+      381,
+      149,
+      0,
+      133,
+      1,
+      "IMAGE"
+    ],
+    [
+      382,
+      18,
+      0,
+      101,
+      0,
+      "*"
+    ],
+    [
+      384,
+      152,
+      0,
+      148,
+      1,
+      "IMAGE"
+    ],
+    [
+      387,
+      152,
+      0,
+      133,
+      0,
+      "IMAGE"
+    ],
+    [
+      388,
+      149,
+      0,
+      154,
+      0,
+      "IMAGE"
+    ],
+    [
+      392,
+      117,
+      0,
+      107,
+      1,
+      "*"
+    ],
+    [
+      393,
+      69,
+      0,
+      156,
+      0,
+      "*"
+    ],
+    [
+      394,
+      156,
+      0,
+      141,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      397,
+      4,
+      0,
+      28,
+      0,
+      "*"
+    ],
+    [
+      398,
+      65,
+      0,
+      141,
+      0,
+      "CONDITIONING"
+    ],
+    [
+      399,
+      65,
+      0,
+      158,
+      0,
+      "*"
+    ],
+    [
+      400,
+      158,
+      0,
+      12,
+      1,
+      "CONDITIONING"
+    ],
+    [
+      401,
+      115,
+      0,
+      161,
+      0,
+      "*"
+    ],
+    [
+      402,
+      161,
+      0,
+      141,
+      3,
+      "IMAGE"
+    ],
+    [
+      403,
+      161,
+      0,
+      152,
+      0,
+      "*"
+    ]
+  ],
+  "groups": [
+    {
+      "title": "Post Processing",
+      "bounding": [
+        2952,
+        248,
+        684,
+        254
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    },
+    {
+      "title": "Generate Image",
+      "bounding": [
+        206,
+        111,
+        759,
+        346
+      ],
+      "color": "#3f789e",
+      "font_size": 24,
+      "flags": {}
+    }
+  ],
+  "config": {},
+  "extra": {
+    "ds": {
+      "scale": 0.620921323059155,
+      "offset": [
+        714.9031857514957,
+        495.0828567479498
+      ]
+    },
+    "groupNodes": {}
+  },
+  "version": 0.4
+}
